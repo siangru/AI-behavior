@@ -4,7 +4,7 @@
   "main": "api/submit.js",
   "license": "MIT",
   "dependencies": {
-    "node-fetch": "^3.4.1"
+    "node-fetch": "^2.6.7"
   },
   "type": "module"
 }
