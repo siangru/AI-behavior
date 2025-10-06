@@ -1,7 +1,7 @@
 // api/submit.js
-const fetch = require("node-fetch");
+import fetch from 'node-fetch';
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   // ✅ 基本 CORS 設定
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    // ✅ 確保 body 存在（有時 Vercel 會沒自動解析）
+    // ✅ 確保 body 存在（Vercel 有時不自動解析）
     let body = req.body;
     if (!body || typeof body === "string") {
       try {
@@ -52,4 +52,4 @@ module.exports = async (req, res) => {
     console.error("❌ API Error:", err);
     return res.status(500).json({ success: false, error: err.message });
   }
-};
+}
